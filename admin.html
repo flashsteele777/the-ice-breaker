@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newsroom | The Ice Breaker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #142b43;
+  --blue: #b9e3f4;
+  --paper: #f7f5ef;
+  --ink: #202a33;
+  --muted: #78828a;
+  --line: #dce1e4;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 25px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand small {
+  display: block;
+  font: 10px 'DM Sans', sans-serif;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 22px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: 38px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 25px;
+}
+
+.topline {
+  border-top: 4px solid var(--navy);
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cfd7dc;
+  border-radius: 5px;
+  font: 14px 'DM Sans', sans-serif;
+  background: white;
+  color: var(--ink);
+}
+
+textarea {
+  min-height: 250px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+button {
+  border: 0;
+  border-radius: 5px;
+  padding: 12px 17px;
+  font: 600 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.primary {
+  background: var(--navy);
+  color: white;
+}
+
+.secondary {
+  background: #e7f3f9;
+  color: var(--navy);
+}
+
+.danger {
+  background: #f9e9e7;
+  color: #963b34;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.message {
+  margin-top: 15px;
+  padding: 13px;
+  background: #edf3f6;
+  border-radius: 5px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  background: #f9e9e7;
+  color: #963b34;
+}
+
+.article {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.article h3 {
+  margin: 0 0 7px;
+  font-size: 19px;
+}
+
+.article small {
+  color: var(--muted);
+}
+
+.article-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #edf3f6;
+}
+
+.status.published {
+  background: #e3f3e8;
+  color: #287447;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 18px 0;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+#login {
+  max-width: 450px;
+  margin: 75px auto;
+}
+
+#login h1 {
+  font-size: 32px;
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .article {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    THE ICE BREAKER
+    <small>PRIVATE EDITORIAL NEWSROOM</small>
+  </div>
+
+  <button id="logout" class="hidden secondary">Sign out</button>
+</header>
+
+<main>
+
+  <!-- LOGIN SCREEN -->
+
+  <section id="login" class="panel">
+    <div class="topline"></div>
+
+    <h1>Welcome back, Editor.</h1>
+    <p class="subtitle">Your newspaper is waiting.</p>
+
+    <form id="loginForm">
+      <label for="email">Email address</label>
+      <input id="email" type="email" required autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required autocomplete="current-password">
+
+      <div class="actions">
+        <button class="primary" type="submit" id="loginButton">
+          Enter newsroom
+        </button>
+      </div>
+    </form>
+
+    <div id="loginMessage" class="message hidden"></div>
+  </section>
+
+
+  <!-- PRIVATE DASHBOARD -->
+
+  <section id="dashboard" class="hidden">
+
+    <div class="topline"></div>
+
+    <h1>Newsroom Dashboard</h1>
+    <p class="subtitle">
+      Your desk. Your stories. Your newspaper.
+    </p>
+
+    <!-- ARTICLE EDITOR -->
+
+    <section class="panel">
+
+      <h2 id="editorHeading">Write a new story</h2>
+
+      <form id="articleForm">
+
+        <label for="title">Article headline</label>
+        <input id="title" maxlength="180" required
+          placeholder="Give your story a headline...">
+
+        <label for="subtitle">Subtitle</label>
+        <input id="subtitle" maxlength="300"
+          placeholder="A little more about this story...">
+
+        <label for="category">Newspaper section</label>
+        <select id="category">
+          <option>Latest</option>
+          <option>Technology</option>
+          <option>Music</option>
+          <option>Entertainment & Culture</option>
+          <option>Trends</option>
+          <option>Discoveries</option>
+          <option>Editor's Corner</option>
+        </select>
+
+        <label for="content">Your article</label>
+        <textarea id="content" required
+          placeholder="Start writing your story here..."></textarea>
+
+        <label for="imageUrl">Featured image URL</label>
+        <input id="imageUrl" type="url"
+          placeholder="https://example.com/photo.jpg">
+
+        <label class="checkbox-row">
+          <input id="featured" type="checkbox">
+          Feature this story on the front page
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="button" id="publishButton">
+            Publish article
+          </button>
+
+          <button class="secondary" type="button" id="draftButton">
+            Save draft
+          </button>
+
+          <button class="secondary hidden" type="button" id="cancelButton">
+            Cancel editing
+          </button>
+        </div>
+
+        <div id="editorMessage" class="message hidden"></div>
+
+      </form>
+    </section>
+
+
+    <!-- ARTICLE MANAGEMENT -->
+
+    <section class="panel">
+
+      <h2>Your newspaper articles</h2>
+
+      <p class="subtitle">
+        Manage your published stories and unfinished drafts.
+      </p>
+
+      <div id="articleList">
+        <p class="empty">Loading your articles...</p>
+      </div>
+
+      <div id="listMessage" class="message hidden"></div>
+
+    </section>
+
+  </section>
+
+</main>
+
+
+<script type="module">
+
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+
+/* ==========================================
+   THE ICE BREAKER - SUPABASE CONNECTION
+
+   Replace BOTH placeholders below with the
+   values from your Supabase project.
+
+   Project URL goes in SUPABASE_URL.
+   Publishable key goes in SUPABASE_KEY.
+
+   Never use a secret or service_role key.
+========================================== */
+
+const SUPABASE_URL = 'https://esslkcazlmiwvgndtjxn.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_8v_6HCElSJUbWFtTVN4AVQ_-1HbZ9HR';
+
+
+/* CONNECT TO SUPABASE */
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+/* PAGE ELEMENTS */
+
+const $ = id => document.getElementById(id);
+
+let editingId = null;
+let busy = false;
+
+
+/* MESSAGES */
+
+function showMessage(element, text, isError = false) {
+  element.textContent = text;
+  element.classList.remove('hidden', 'error');
+
+  if (isError) element.classList.add('error');
+}
+
+function hideMessage(element) {
+  element.textContent = '';
+  element.classList.add('hidden');
+}
+
+
+/* LOGIN AND SESSION */
+
+function showDashboard() {
+  $('login').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('logout').classList.remove('hidden');
+  loadArticles();
+}
+
+function showLogin() {
+  $('login').classList.remove('hidden');
+  $('dashboard').classList.add('hidden');
+  $('logout').classList.add('hidden');
+}
+
+async function checkSession() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) {
+    showMessage($('loginMessage'), error.message, true);
+    showLogin();
+    return;
+  }
+
+  if (data.session) showDashboard();
+  else showLogin();
+}
+
+$('loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (busy) return;
+  busy = true;
+
+  const button = $('loginButton');
+  button.disabled = true;
+  button.textContent = 'Signing in...';
+
+  hideMessage($('loginMessage'));
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+
+  if (error) {
+    showMessage($('loginMessage'), error.message, true);
+  }
+
+  button.disabled = false;
+  button.textContent = 'Enter newsroom';
+  busy = false;
+});
+
+$('logout').addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    showMessage($('listMessage'), error.message, true);
+  }
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  if (session) {
+    showDashboard();
+  } else {
+    showLogin();
+  }
+});
+
+
+/* RESET ARTICLE EDITOR */
+
+function resetEditor() {
+  editingId = null;
+
+  $('articleForm').reset();
+
+  $('editorHeading').textContent = 'Write a new story';
+
+  $('cancelButton').classList.add('hidden');
+
+  hideMessage($('editorMessage'));
+}
+
+$('cancelButton').addEventListener('click', resetEditor);
+
+
+/* SAVE ARTICLES */
+
+async function saveArticle(status) {
+  if (busy) return;
+
+  hideMessage($('editorMessage'));
+
+  const title = $('title').value.trim();
+  const content = $('content').value.trim();
+
+  if (!title || !content) {
+    showMessage(
+      $('editorMessage'),
+      'Please add a headline and article content.',
+      true
+    );
+    return;
+  }
+
+  const article = {
+    title: title,
+    subtitle: $('subtitle').value.trim(),
+    content: content,
+    category: $('category').value,
+    cover_image_url: $('imageUrl').value.trim() || null,
+    featured: $('featured').checked,
+    status: status
+  };
+
+  if (!editingId) {
+    article.slug = title.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') + '-' + Date.now();
+  }
+
+  if (status === 'published') {
+    article.published_at = new Date().toISOString();
+  } else if (!editingId) {
+    article.published_at = null;
+  }
+
+  busy = true;
+
+  $('publishButton').disabled = true;
+  $('draftButton').disabled = true;
+
+  let result;
+
+  if (editingId) {
+    result = await supabase
+      .from('articles')
+      .update(article)
+      .eq('id', editingId);
+  } else {
+    result = await supabase
+      .from('articles')
+      .insert(article);
+  }
+
+  busy = false;
+
+  $('publishButton').disabled = false;
+  $('draftButton').disabled = false;
+
+  if (result.error) {
+    showMessage(
+      $('editorMessage'),
+      'Could not save article: ' + result.error.message,
+      true
+    );
+    return;
+  }
+
+  resetEditor();
+
+  showMessage(
+    $('editorMessage'),
+    status === 'published'
+      ? 'Your article has been published!'
+      : 'Your draft has been saved!'
+  );
+
+  await loadArticles();
+}
+
+$('publishButton').addEventListener('click', () => {
+  saveArticle('published');
+});
+
+$('draftButton').addEventListener('click', () => {
+  saveArticle('draft');
+});
+
+
+/* LOAD ARTICLES */
+
+async function loadArticles() {
+  const list = $('articleList');
+
+  list.replaceChildren();
+
+  const loading = document.createElement('p');
+  loading.className = 'empty';
+  loading.textContent = 'Loading your stories...';
+
+  list.append(loading);
+
+  const { data, error } = await supabase
+    .from('articles')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.replaceChildren();
+
+    showMessage(
+      $('listMessage'),
+      'Unable to load articles: ' + error.message,
+      true
+    );
+    return;
+  }
+
+  hideMessage($('listMessage'));
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent =
+      'No stories yet. Write your first article above!';
+
+    list.append(empty);
+    return;
+  }
+
+  data.forEach(article => {
+    const item = document.createElement('div');
+    item.className = 'article';
+
+    const details = document.createElement('div');
+
+    const heading = document.createElement('h3');
+    heading.textContent = article.title;
+
+    const category = document.createElement('small');
+    category.textContent = article.category;
+
+    const status = document.createElement('span');
+    status.className = 'status ' + article.status;
+    status.textContent = article.status;
+
+    details.append(heading, category, document.createElement('br'), status);
+
+    const controls = document.createElement('div');
+    controls.className = 'article-actions';
+
+    const editButton = document.createElement('button');
+    editButton.className = 'secondary';
+    editButton.textContent = 'Edit';
+
+    editButton.addEventListener('click', () => {
+      editArticle(article);
+    });
+
+    const publishButton = document.createElement('button');
+    publishButton.className = 'secondary';
+
+    publishButton.textContent =
+      article.status === 'published' ? 'Unpublish' : 'Publish';
+
+    publishButton.addEventListener('click', () => {
+      changeStatus(article);
+    });
+
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'danger';
+    deleteButton.textContent = 'Delete';
+
+    deleteButton.addEventListener('click', () => {
+      deleteArticle(article);
+    });
+
+    controls.append(editButton, publishButton, deleteButton);
+
+    item.append(details, controls);
+
+    list.append(item);
+  });
+}
+
+
+/* EDIT ARTICLES */
+
+function editArticle(article) {
+  editingId = article.id;
+
+  $('title').value = article.title || '';
+  $('subtitle').value = article.subtitle || '';
+  $('content').value = article.content || '';
+  $('category').value = article.category || 'Latest';
+  $('imageUrl').value = article.cover_image_url || '';
+  $('featured').checked = !!article.featured;
+
+  $('editorHeading').textContent = 'Edit your story';
+
+  $('cancelButton').classList.remove('hidden');
+
+  hideMessage($('editorMessage'));
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+
+/* PUBLISH OR UNPUBLISH */
+
+async function changeStatus(article) {
+  const nextStatus =
+    article.status === 'published' ? 'draft' : 'published';
+
+  const update = {
+    status: nextStatus
+  };
+
+  if (nextStatus === 'published') {
+    update.published_at = new Date().toISOString();
+  } else {
+    update.published_at = null;
+  }
+
+  const { error } = await supabase
+    .from('articles')
+    .update(update)
+    .eq('id', article.id);
+
+  if (error) {
+    showMessage($('listMessage'), error.message, true);
+    return;
+  }
+
+  await loadArticles();
+}
+
+
+/* DELETE ARTICLES */
+
+async function deleteArticle(article) {
+  const confirmed = confirm(
+    'Are you sure you want to delete "' +
+    article.title + '"?'
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await supabase
+    .from('articles')
+    .delete()
+    .eq('id', article.id);
+
+  if (error) {
+    showMessage($('listMessage'), error.message, true);
+    return;
+  }
+
+  if (editingId === article.id) {
+    resetEditor();
+  }
+
+  await loadArticles();
+}
+
+
+/* START */
+
+checkSession();
+
+</script>
+
+</body>
+</html>
