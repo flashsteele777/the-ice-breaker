@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9f0f2">
+<title>The Ice Breaker — Independent Newspaper</title>
+<meta name="description" content="The Ice Breaker: your daily destination for music, technology, entertainment, internet culture and discoveries.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f4f1e9;
+  --white: #fffefa;
+  --ink: #202426;
+  --muted: #777b7d;
+  --blue: #7899aa;
+  --light-blue: #dce8ed;
+  --line: #c9c7bf;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input { font: inherit; }
+
+.page {
+  max-width: 1250px;
+  margin: auto;
+  padding: 0 30px;
+}
+
+/* TOP BAR */
+
+.topbar {
+  background: #263943;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  padding: 10px 0;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* MASTHEAD */
+
+.masthead {
+  text-align: center;
+  padding: 28px 0 20px;
+}
+
+.masthead-small {
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: #657c87;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(43px, 8vw, 91px);
+  letter-spacing: -4px;
+  line-height: 1.15;
+  margin: 8px 0;
+}
+
+.logo span { color: var(--blue); }
+
+.tagline {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.masthead-bottom {
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+  margin-top: 22px;
+  padding: 9px 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* NAVIGATION */
+
+nav {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+nav a {
+  padding: 15px 17px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .2s;
+}
+
+nav a:hover {
+  background: var(--light-blue);
+  color: #38576a;
+}
+
+/* NEWS TICKER */
+
+.ticker {
+  display: flex;
+  background: #dce8ed;
+  overflow: hidden;
+  margin: 18px 0 25px;
+  align-items: center;
+}
+
+.ticker-label {
+  flex-shrink: 0;
+  background: #263943;
+  color: white;
+  padding: 12px 15px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.ticker-window { overflow: hidden; white-space: nowrap; }
+
+.ticker-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 30s linear infinite;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.ticker-track span { padding-right: 50px; }
+
+@keyframes scroll {
+  to { transform: translateX(-100%); }
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 9px 0;
+  margin: 35px 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+}
+
+.section-heading span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+/* FEATURED STORY */
+
+.lead-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 28px;
+}
+
+.lead-image {
+  height: 365px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.75);
+}
+
+.category {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #57788b;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lead h2 {
+  font-family: var(--serif);
+  font-size: clamp(29px, 4vw, 46px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.lead p {
+  color: #626565;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.byline {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 17px;
+}
+
+.side-stories {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.side-story {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.side-story h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 8px 0;
+}
+
+.side-story p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ARTICLE GRID */
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.article-card {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+
+.article-card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  filter: saturate(.8);
+}
+
+.article-card h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 9px 0;
+}
+
+.article-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.article-card a:hover h3,
+.side-story a:hover h3 { color: #57788b; }
+
+/* MAIN CONTENT */
+
+.content-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 35px;
+}
+
+.story-list {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+.story-list h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin: 7px 0;
+}
+
+.story-list p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sidebar {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.sidebar-box {
+  background: var(--light-blue);
+  padding: 22px;
+  margin: 20px 0;
+}
+
+.sidebar-box h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.sidebar-box p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* EDITOR CORNER */
+
+.editor {
+  background: #263943;
+  color: white;
+  padding: 30px;
+  margin: 40px 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.editor h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+}
+
+.editor p {
+  color: #d2dce0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* SEARCH */
+
+.search-area {
+  margin: 25px 0;
+}
+
+.search-area input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  outline: none;
+  color: var(--ink);
+}
+
+.search-area input:focus { border-color: var(--blue); }
+
+.no-results {
+  display: none;
+  padding: 20px;
+  font-family: var(--serif);
+}
+
+/* FOOTER */
+
+footer {
+  background: #263943;
+  color: white;
+  margin-top: 45px;
+  padding: 35px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 800;
+}
+
+footer p {
+  font-size: 11px;
+  color: #c2d0d5;
+}
+
+footer a:hover { color: #b4d4e3; }
+
+@media(max-width: 750px) {
+  .page { padding: 0 17px; }
+
+  .masthead-bottom { font-size: 8px; }
+
+  nav a { padding: 12px 10px; font-size: 9px; }
+
+  .lead-grid, .content-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-image { height: 245px; }
+
+  .side-stories, .sidebar {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .article-grid { grid-template-columns: 1fr 1fr; }
+
+  .editor { grid-template-columns: 1fr; }
+
+  .article-card img { height: 130px; }
+}
+
+@media(max-width: 450px) {
+  .article-grid { grid-template-columns: 1fr; }
+  .article-card img { height: 190px; }
+  .logo { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="page topbar-inner">
+    <span>THE ICE BREAKER · INDEPENDENT PUBLICATION</span>
+    <span>GOOD NEWS. GREAT DISCOVERIES.</span>
+  </div>
+</div>
+
+<header class="page">
+  <div class="masthead">
+    <div class="masthead-small">THE INDEPENDENT DAILY</div>
+    <h1 class="logo">THE ICE <span>BREAKER</span></h1>
+    <div class="tagline">BREAKING THE ICE ON EVERYTHING INTERESTING.</div>
+
+    <div class="masthead-bottom">
+      <span>ESTABLISHED 2026</span>
+      <span>MUSIC · TECHNOLOGY · CULTURE</span>
+      <span>YOUR DAILY EDITION</span>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#latest">Latest</a>
+    <a href="#technology">Technology</a>
+    <a href="#music">Music</a>
+    <a href="#culture">Entertainment</a>
+    <a href="#trends">Trends</a>
+    <a href="#discoveries">Discoveries</a>
+    <a href="#editor">About</a>
+  </nav>
+</header>
+
+<main class="page" id="home">
+
+  <div class="ticker">
+    <div class="ticker-label">THE LATEST</div>
+    <div class="ticker-window">
+      <div class="ticker-track">
+        <span>✦ WELCOME TO THE ICE BREAKER</span>
+        <span>✦ YOUR DAILY DOSE OF MUSIC AND CULTURE</span>
+        <span>✦ TECHNOLOGY, DISCOVERIES AND EVERYTHING INTERESTING</span>
+        <span>✦ GOOD THINGS ARE HAPPENING</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>THE FRONT PAGE</h2>
+    <span>FEATURED EDITION</span>
+  </div>
+
+  <section class="lead-grid">
+    <article class="lead">
+      <img class="lead-image"
+        src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200"
+        alt="Beautiful atmospheric evening sky">
+
+      <div class="category">WELCOME · FEATURED STORY</div>
+
+      <h2>A NEW KIND OF NEWSPAPER HAS ARRIVED.</h2>
+
+      <p>
+        Welcome to The Ice Breaker, an independent corner of the internet
+        dedicated to the things that make life a little more interesting.
+        From new music and exciting technology to internet culture,
+        discoveries and personal stories, there's always something
+        worth talking about.
+      </p>
+
+      <div class="byline">THE EDITOR · THE ICE BREAKER</div>
+    </article>
+
+    <aside class="side-stories">
+
+      <article class="side-story">
+        <div class="category">TECHNOLOGY</div>
+        <h3><a href="#technology">The future of technology is closer than you think.</a></h3>
+        <p>A look at the inventions and ideas changing the way we use the internet.</p>
+      </article>
+
+      <article class="side-story">
+        <div class="category">MUSIC</div>
+        <h3><a href="#music">Your next favourite song might be waiting to be discovered.</a></h3>
+        <p>Exploring artists, sounds and releases worth adding to your playlist.</p>
+      </article>
+
+      <article class="side-story">
+        <div class="category">INTERNET CULTURE</div>
+        <h3><a href="#trends">What's happening around the internet?</a></h3>
+        <p>A little look at the trends, aesthetics and creative ideas making waves.</p>
+      </article>
+
+    </aside>
+  </section>
+
+  <div class="search-area">
+    <input type="search" id="search"
+      placeholder="Search the newspaper..."
+      aria-label="Search newspaper articles">
+  </div>
+
+  <div class="section-heading" id="latest">
+    <h2>LATEST STORIES</h2>
+    <span>FRESH FROM THE NEWSROOM</span>
+  </div>
+
+  <section class="article-grid" id="articleGrid">
+
+    <article class="article-card" data-search="technology future computers innovation">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"
+        alt="Computer circuit board">
+      <div class="category">TECHNOLOGY</div>
+      <h3>Inside the ever-changing world of technology.</h3>
+      <p>From computers to clever inventions, there's always something new to explore.</p>
+    </article>
+
+    <article class="article-card" data-search="music artists albums songs discovery">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600"
+        alt="Microphone in a recording studio">
+      <div class="category">MUSIC</div>
+      <h3>Finding music that deserves a place in your playlist.</h3>
+      <p>New sounds, old favourites and artists worth keeping an eye on.</p>
+    </article>
+
+    <article class="article-card" data-search="internet trends aesthetics culture">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+        alt="Computer and workspace">
+      <div class="category">TREND REPORT</div>
+      <h3>The little things taking over the internet.</h3>
+      <p>Exploring online culture, creative trends and interesting corners of the web.</p>
+    </article>
+
+  </section>
+
+  <div class="section-heading" id="technology">
+    <h2>TECH WATCH</h2>
+    <span>THE WORLD OF INNOVATION</span>
+  </div>
+
+  <section class="content-layout">
+    <div>
+      <article class="story-list">
+        <div class="category">THE DIGITAL WORLD</div>
+        <h3>Technology is full of surprises.</h3>
+        <p>Discover interesting websites, new gadgets, creative software and
+          inventions that make you wonder what comes next.</p>
+      </article>
+
+      <article class="story-list">
+        <div class="category">ARTIFICIAL INTELLIGENCE</div>
+        <h3>Exploring the possibilities of AI.</h3>
+        <p>Interesting tools and creative ways people are experimenting
+          with artificial intelligence.</p>
+      </article>
+
+      <article class="story-list">
+        <div class="category">INTERNET DISCOVERIES</div>
+        <h3>Have you explored these corners of the internet?</h3>
+        <p>Interesting websites and digital experiences waiting to be discovered.</p>
+      </article>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <div class="category">EDITOR'S PICK</div>
+        <h3>Curiosity is always in style.</h3>
+        <p>There's a whole world of fascinating things to learn about.
+          We're here to help you find them.</p>
+      </div>
+    </aside>
+  </section>
+
+  <div class="section-heading" id="music">
+    <h2>MUSIC ALERT</h2>
+    <span>NEW SOUNDS & DISCOVERIES</span>
+  </div>
+
+  <section class="article-grid">
+    <article class="article-card" data-search="music new releases albums">
+      <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600"
+        alt="Music production studio">
+      <div class="category">NEW RELEASES</div>
+      <h3>What's new in the world of music?</h3>
+      <p>Albums, singles and upcoming releases to keep on your radar.</p>
+    </article>
+
+    <article class="article-card" data-search="music artists discoveries">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600"
+        alt="Studio microphone">
+      <div class="category">ARTIST SPOTLIGHT</div>
+      <h3>Artists you might want to discover.</h3>
+      <p>Meet musicians and explore sounds from different genres.</p>
+    </article>
+
+    <article class="article-card" data-search="music playlist songs recommendations">
+      <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600"
+        alt="Guitar">
+      <div class="category">PLAYLIST CORNER</div>
+      <h3>Something new for your headphones.</h3>
+      <p>Music recommendations and songs worth listening to.</p>
+    </article>
+  </section>
+
+  <div class="section-heading" id="culture">
+    <h2>ENTERTAINMENT & CULTURE</h2>
+    <span>FILM · TELEVISION · GAMING</span>
+  </div>
+
+  <section class="article-grid">
+    <article class="article-card" data-search="movies films cinema entertainment">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"
+        alt="Cinema">
+      <div class="category">MOVIES</div>
+      <h3>Stories worth watching.</h3>
+      <p>Films, upcoming releases and cinematic discoveries.</p>
+    </article>
+
+    <article class="article-card" data-search="gaming video games entertainment">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"
+        alt="Gaming setup">
+      <div class="category">GAMING</div>
+      <h3>What's happening in gaming?</h3>
+      <p>New games, exciting updates and gaming culture.</p>
+    </article>
+
+    <article class="article-card" data-search="television animation shows series">
+      <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=600"
+        alt="Television and entertainment">
+      <div class="category">ON SCREEN</div>
+      <h3>Television, animation and more.</h3>
+      <p>Series, characters and shows worth talking about.</p>
+    </article>
+  </section>
+
+  <div class="section-heading" id="trends">
+    <h2>TREND REPORT</h2>
+    <span>WHAT'S POPULAR RIGHT NOW</span>
+  </div>
+
+  <section class="content-layout">
+    <div>
+      <article class="story-list">
+        <div class="category">INTERNET CULTURE</div>
+        <h3>The latest internet aesthetics.</h3>
+        <p>Exploring visual styles, creative communities and the
+          ever-changing world of online expression.</p>
+      </article>
+
+      <article class="story-list">
+        <div class="category">VIRAL DISCOVERIES</div>
+        <h3>Things everyone seems to be talking about.</h3>
+        <p>Interesting online moments, creators and popular discoveries.</p>
+      </article>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <div class="category">THE TREND DESK</div>
+        <h3>Always something new.</h3>
+        <p>From fashion and design to internet culture, we keep
+          an eye on the things people are enjoying.</p>
+      </div>
+    </aside>
+  </section>
+
+  <div class="section-heading" id="discoveries">
+    <h2>THE DISCOVERY DESK</h2>
+    <span>INTERESTING THINGS, JUST BECAUSE</span>
+  </div>
+
+  <section class="article-grid">
+    <article class="article-card">
+      <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600"
+        alt="Books and interesting discoveries">
+      <div class="category">DID YOU KNOW?</div>
+      <h3>A little something to learn today.</h3>
+      <p>Interesting facts and unexpected discoveries.</p>
+    </article>
+
+    <article class="article-card">
+      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600"
+        alt="Stars in space">
+      <div class="category">SCIENCE & SPACE</div>
+      <h3>There's a universe of things to discover.</h3>
+      <p>Space, science and fascinating ideas.</p>
+    </article>
+
+    <article class="article-card">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600"
+        alt="Creative workspace">
+      <div class="category">CREATIVITY</div>
+      <h3>Inspiration for curious minds.</h3>
+      <p>Art, projects, creativity and interesting ideas.</p>
+    </article>
+  </section>
+
+  <section class="editor" id="editor">
+    <div>
+      <div class="category" style="color:#b5d3e1">A NOTE FROM THE NEWSROOM</div>
+      <h2>Behind The Ice Breaker.</h2>
+    </div>
+    <div>
+      <p>
+        Hello, and welcome to The Ice Breaker!
+        This is an independent publication created to celebrate
+        music, technology, entertainment, discoveries and all the
+        little things that make the world interesting.
+      </p>
+      <p>
+        Think of this as a place to stay curious, find something new
+        and enjoy a little break from the ordinary.
+      </p>
+      <p><strong>— The Editor</strong></p>
+    </div>
+  </section>
+
+  <div class="section-heading" id="archives">
+    <h2>THE ARCHIVES</h2>
+    <span>PAST EDITIONS</span>
+  </div>
+
+  <p style="font-size:13px;line-height:1.8;color:#777">
+    The newspaper archives will grow as new editions are published.
+    Check back for more stories, discoveries and memorable moments.
+  </p>
+
+  <p class="no-results" id="noResults">No stories found. Try another search.</p>
+
+</main>
+
+<footer>
+  <div class="page footer-inner">
+    <div>
+      <div class="footer-logo">THE ICE BREAKER.</div>
+      <p>BREAKING THE ICE ON EVERYTHING INTERESTING.</p>
+    </div>
+
+    <div>
+      <p>AN INDEPENDENT PUBLICATION</p>
+      <p>ESTABLISHED 2026</p>
+      <p>© THE ICE BREAKER</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const articles = document.querySelectorAll(
+  ".article-card, .story-list, .side-story"
+);
+const noResults = document.getElementById("noResults");
+
+search.addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
+  let visible = 0;
+
+  articles.forEach(article => {
+    const content = (
+      article.innerText + " " +
+      (article.dataset.search || "")
+    ).toLowerCase();
+
+    const matches = content.includes(query);
+
+    article.style.display = matches ? "" : "none";
+
+    if (matches) visible++;
+  });
+
+  noResults.style.display =
+    query && visible === 0 ? "block" : "none";
+});
+</script>
+
+</body>
+</html>
