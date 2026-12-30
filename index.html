@@ -112,7 +112,6 @@ nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0;
 }
 
 nav a {
@@ -206,6 +205,7 @@ nav a:hover {
   object-fit: cover;
   display: block;
   filter: saturate(.75);
+  background: var(--light-blue);
 }
 
 .category {
@@ -270,6 +270,7 @@ nav a:hover {
 .article-card {
   border-bottom: 1px solid var(--line);
   padding-bottom: 20px;
+  min-width: 0;
 }
 
 .article-card img {
@@ -277,6 +278,7 @@ nav a:hover {
   height: 175px;
   object-fit: cover;
   filter: saturate(.8);
+  background: var(--light-blue);
 }
 
 .article-card h3 {
@@ -292,8 +294,25 @@ nav a:hover {
   line-height: 1.7;
 }
 
-.article-card a:hover h3,
-.side-story a:hover h3 { color: #57788b; }
+.article-card button,
+.side-story button,
+.story-list button,
+.lead button {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.article-card button:hover h3,
+.side-story button:hover h3,
+.story-list button:hover h3,
+.lead button:hover h2 {
+  color: #57788b;
+}
 
 /* MAIN CONTENT */
 
@@ -368,9 +387,7 @@ nav a:hover {
 
 /* SEARCH */
 
-.search-area {
-  margin: 25px 0;
-}
+.search-area { margin: 25px 0; }
 
 .search-area input {
   width: 100%;
@@ -383,10 +400,98 @@ nav a:hover {
 
 .search-area input:focus { border-color: var(--blue); }
 
-.no-results {
-  display: none;
+.no-results,
+.empty-message {
   padding: 20px;
   font-family: var(--serif);
+  color: var(--muted);
+  text-align: center;
+}
+
+.no-results { display: none; }
+
+.loading-message {
+  padding: 25px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.error-message {
+  padding: 20px;
+  background: #f5e7e4;
+  color: #783d35;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ARTICLE READER */
+
+.article-reader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 29, 34, .78);
+  overflow-y: auto;
+  padding: 30px 15px;
+}
+
+.reader-paper {
+  background: var(--paper);
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px;
+  position: relative;
+  min-height: 300px;
+}
+
+.reader-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 8px 13px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.reader-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  margin: 25px 0;
+  background: var(--light-blue);
+}
+
+.reader-title {
+  font-family: var(--serif);
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.reader-subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.reader-content {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 25px;
+}
+
+.reader-byline {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 20px;
 }
 
 /* FOOTER */
@@ -421,26 +526,16 @@ footer a:hover { color: #b4d4e3; }
 
 @media(max-width: 750px) {
   .page { padding: 0 17px; }
-
   .masthead-bottom { font-size: 8px; }
-
   nav a { padding: 12px 10px; font-size: 9px; }
-
-  .lead-grid, .content-layout {
-    grid-template-columns: 1fr;
-  }
-
+  .lead-grid, .content-layout { grid-template-columns: 1fr; }
   .lead-image { height: 245px; }
-
   .side-stories, .sidebar {
     border-left: 0;
     padding-left: 0;
   }
-
   .article-grid { grid-template-columns: 1fr 1fr; }
-
   .editor { grid-template-columns: 1fr; }
-
   .article-card img { height: 130px; }
 }
 
@@ -448,6 +543,7 @@ footer a:hover { color: #b4d4e3; }
   .article-grid { grid-template-columns: 1fr; }
   .article-card img { height: 190px; }
   .logo { letter-spacing: -2px; }
+  .reader-paper { padding: 25px 18px; }
 }
 </style>
 </head>
@@ -506,46 +602,12 @@ footer a:hover { color: #b4d4e3; }
   </div>
 
   <section class="lead-grid">
-    <article class="lead">
-      <img class="lead-image"
-        src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200"
-        alt="Beautiful atmospheric evening sky">
-
-      <div class="category">WELCOME · FEATURED STORY</div>
-
-      <h2>A NEW KIND OF NEWSPAPER HAS ARRIVED.</h2>
-
-      <p>
-        Welcome to The Ice Breaker, an independent corner of the internet
-        dedicated to the things that make life a little more interesting.
-        From new music and exciting technology to internet culture,
-        discoveries and personal stories, there's always something
-        worth talking about.
-      </p>
-
-      <div class="byline">THE EDITOR · THE ICE BREAKER</div>
+    <article class="lead" id="featuredStory">
+      <div class="loading-message">Loading the latest edition...</div>
     </article>
 
-    <aside class="side-stories">
-
-      <article class="side-story">
-        <div class="category">TECHNOLOGY</div>
-        <h3><a href="#technology">The future of technology is closer than you think.</a></h3>
-        <p>A look at the inventions and ideas changing the way we use the internet.</p>
-      </article>
-
-      <article class="side-story">
-        <div class="category">MUSIC</div>
-        <h3><a href="#music">Your next favourite song might be waiting to be discovered.</a></h3>
-        <p>Exploring artists, sounds and releases worth adding to your playlist.</p>
-      </article>
-
-      <article class="side-story">
-        <div class="category">INTERNET CULTURE</div>
-        <h3><a href="#trends">What's happening around the internet?</a></h3>
-        <p>A little look at the trends, aesthetics and creative ideas making waves.</p>
-      </article>
-
+    <aside class="side-stories" id="sideStories">
+      <div class="loading-message">Gathering stories from the newsroom...</div>
     </aside>
   </section>
 
@@ -561,32 +623,12 @@ footer a:hover { color: #b4d4e3; }
   </div>
 
   <section class="article-grid" id="articleGrid">
-
-    <article class="article-card" data-search="technology future computers innovation">
-      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"
-        alt="Computer circuit board">
-      <div class="category">TECHNOLOGY</div>
-      <h3>Inside the ever-changing world of technology.</h3>
-      <p>From computers to clever inventions, there's always something new to explore.</p>
-    </article>
-
-    <article class="article-card" data-search="music artists albums songs discovery">
-      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600"
-        alt="Microphone in a recording studio">
-      <div class="category">MUSIC</div>
-      <h3>Finding music that deserves a place in your playlist.</h3>
-      <p>New sounds, old favourites and artists worth keeping an eye on.</p>
-    </article>
-
-    <article class="article-card" data-search="internet trends aesthetics culture">
-      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
-        alt="Computer and workspace">
-      <div class="category">TREND REPORT</div>
-      <h3>The little things taking over the internet.</h3>
-      <p>Exploring online culture, creative trends and interesting corners of the web.</p>
-    </article>
-
+    <div class="loading-message">Loading published stories...</div>
   </section>
+
+  <p class="no-results" id="noResults">
+    No stories found. Try another search.
+  </p>
 
   <div class="section-heading" id="technology">
     <h2>TECH WATCH</h2>
@@ -594,26 +636,8 @@ footer a:hover { color: #b4d4e3; }
   </div>
 
   <section class="content-layout">
-    <div>
-      <article class="story-list">
-        <div class="category">THE DIGITAL WORLD</div>
-        <h3>Technology is full of surprises.</h3>
-        <p>Discover interesting websites, new gadgets, creative software and
-          inventions that make you wonder what comes next.</p>
-      </article>
-
-      <article class="story-list">
-        <div class="category">ARTIFICIAL INTELLIGENCE</div>
-        <h3>Exploring the possibilities of AI.</h3>
-        <p>Interesting tools and creative ways people are experimenting
-          with artificial intelligence.</p>
-      </article>
-
-      <article class="story-list">
-        <div class="category">INTERNET DISCOVERIES</div>
-        <h3>Have you explored these corners of the internet?</h3>
-        <p>Interesting websites and digital experiences waiting to be discovered.</p>
-      </article>
+    <div id="technologyStories">
+      <div class="loading-message">Loading technology stories...</div>
     </div>
 
     <aside class="sidebar">
@@ -631,30 +655,8 @@ footer a:hover { color: #b4d4e3; }
     <span>NEW SOUNDS & DISCOVERIES</span>
   </div>
 
-  <section class="article-grid">
-    <article class="article-card" data-search="music new releases albums">
-      <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600"
-        alt="Music production studio">
-      <div class="category">NEW RELEASES</div>
-      <h3>What's new in the world of music?</h3>
-      <p>Albums, singles and upcoming releases to keep on your radar.</p>
-    </article>
-
-    <article class="article-card" data-search="music artists discoveries">
-      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600"
-        alt="Studio microphone">
-      <div class="category">ARTIST SPOTLIGHT</div>
-      <h3>Artists you might want to discover.</h3>
-      <p>Meet musicians and explore sounds from different genres.</p>
-    </article>
-
-    <article class="article-card" data-search="music playlist songs recommendations">
-      <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600"
-        alt="Guitar">
-      <div class="category">PLAYLIST CORNER</div>
-      <h3>Something new for your headphones.</h3>
-      <p>Music recommendations and songs worth listening to.</p>
-    </article>
+  <section class="article-grid" id="musicStories">
+    <div class="loading-message">Loading music stories...</div>
   </section>
 
   <div class="section-heading" id="culture">
@@ -662,30 +664,8 @@ footer a:hover { color: #b4d4e3; }
     <span>FILM · TELEVISION · GAMING</span>
   </div>
 
-  <section class="article-grid">
-    <article class="article-card" data-search="movies films cinema entertainment">
-      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"
-        alt="Cinema">
-      <div class="category">MOVIES</div>
-      <h3>Stories worth watching.</h3>
-      <p>Films, upcoming releases and cinematic discoveries.</p>
-    </article>
-
-    <article class="article-card" data-search="gaming video games entertainment">
-      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"
-        alt="Gaming setup">
-      <div class="category">GAMING</div>
-      <h3>What's happening in gaming?</h3>
-      <p>New games, exciting updates and gaming culture.</p>
-    </article>
-
-    <article class="article-card" data-search="television animation shows series">
-      <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=600"
-        alt="Television and entertainment">
-      <div class="category">ON SCREEN</div>
-      <h3>Television, animation and more.</h3>
-      <p>Series, characters and shows worth talking about.</p>
-    </article>
+  <section class="article-grid" id="cultureStories">
+    <div class="loading-message">Loading entertainment stories...</div>
   </section>
 
   <div class="section-heading" id="trends">
@@ -694,19 +674,8 @@ footer a:hover { color: #b4d4e3; }
   </div>
 
   <section class="content-layout">
-    <div>
-      <article class="story-list">
-        <div class="category">INTERNET CULTURE</div>
-        <h3>The latest internet aesthetics.</h3>
-        <p>Exploring visual styles, creative communities and the
-          ever-changing world of online expression.</p>
-      </article>
-
-      <article class="story-list">
-        <div class="category">VIRAL DISCOVERIES</div>
-        <h3>Things everyone seems to be talking about.</h3>
-        <p>Interesting online moments, creators and popular discoveries.</p>
-      </article>
+    <div id="trendStories">
+      <div class="loading-message">Loading trend stories...</div>
     </div>
 
     <aside class="sidebar">
@@ -724,30 +693,8 @@ footer a:hover { color: #b4d4e3; }
     <span>INTERESTING THINGS, JUST BECAUSE</span>
   </div>
 
-  <section class="article-grid">
-    <article class="article-card">
-      <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600"
-        alt="Books and interesting discoveries">
-      <div class="category">DID YOU KNOW?</div>
-      <h3>A little something to learn today.</h3>
-      <p>Interesting facts and unexpected discoveries.</p>
-    </article>
-
-    <article class="article-card">
-      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600"
-        alt="Stars in space">
-      <div class="category">SCIENCE & SPACE</div>
-      <h3>There's a universe of things to discover.</h3>
-      <p>Space, science and fascinating ideas.</p>
-    </article>
-
-    <article class="article-card">
-      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600"
-        alt="Creative workspace">
-      <div class="category">CREATIVITY</div>
-      <h3>Inspiration for curious minds.</h3>
-      <p>Art, projects, creativity and interesting ideas.</p>
-    </article>
+  <section class="article-grid" id="discoveryStories">
+    <div class="loading-message">Loading discoveries...</div>
   </section>
 
   <section class="editor" id="editor">
@@ -777,10 +724,8 @@ footer a:hover { color: #b4d4e3; }
 
   <p style="font-size:13px;line-height:1.8;color:#777">
     The newspaper archives will grow as new editions are published.
-    Check back for more stories, discoveries and memorable moments.
+    All published stories are available in the sections above.
   </p>
-
-  <p class="no-results" id="noResults">No stories found. Try another search.</p>
 
 </main>
 
@@ -799,33 +744,435 @@ footer a:hover { color: #b4d4e3; }
   </div>
 </footer>
 
-<script>
-const search = document.getElementById("search");
-const articles = document.querySelectorAll(
-  ".article-card, .story-list, .side-story"
-);
+<!-- FULL ARTICLE READER -->
+
+<div class="article-reader" id="articleReader" role="dialog"
+     aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader-paper">
+    <button class="reader-close" id="readerClose" type="button">
+      CLOSE ✕
+    </button>
+
+    <div style="margin-top:35px" class="category" id="readerCategory"></div>
+    <h1 class="reader-title" id="readerTitle"></h1>
+    <p class="reader-subtitle" id="readerSubtitle"></p>
+    <img class="reader-image" id="readerImage" alt="">
+    <div class="reader-byline" id="readerByline"></div>
+    <div class="reader-content" id="readerContent"></div>
+  </div>
+</div>
+
+<!-- SUPABASE CONNECTION -->
+
+<script type="module">
+import { createClient } from
+  "https://esm.sh/@supabase/supabase-js@2";
+
+/*
+  IMPORTANT:
+  Replace these two values with the SAME values
+  you already placed in admin.html.
+
+  Use your Project URL and your publishable key.
+  Never put a service_role or secret key here.
+*/
+
+const SUPABASE_URL = "https://esslkcazlmiwvgndtjxn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8v_6HCElSJUbWFtTVN4AVQ_-1HbZ9HR";
+
+const featuredStory = document.getElementById("featuredStory");
+const sideStories = document.getElementById("sideStories");
+const articleGrid = document.getElementById("articleGrid");
+const searchInput = document.getElementById("search");
 const noResults = document.getElementById("noResults");
 
-search.addEventListener("input", function() {
-  const query = this.value.toLowerCase().trim();
-  let visible = 0;
+const categorySections = {
+  technology: document.getElementById("technologyStories"),
+  music: document.getElementById("musicStories"),
+  culture: document.getElementById("cultureStories"),
+  trends: document.getElementById("trendStories"),
+  discoveries: document.getElementById("discoveryStories")
+};
 
-  articles.forEach(article => {
-    const content = (
-      article.innerText + " " +
-      (article.dataset.search || "")
-    ).toLowerCase();
+let allArticles = [];
+let visibleArticles = [];
 
-    const matches = content.includes(query);
+const fallbackImage =
+  "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000";
 
-    article.style.display = matches ? "" : "none";
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
 
-    if (matches) visible++;
+function formatDate(value) {
+  if (!value) return "THE ICE BREAKER";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "THE ICE BREAKER";
+
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric"
   });
+}
+
+function getExcerpt(article) {
+  const text = article.subtitle || article.content || "";
+  const clean = String(text).replace(/\s+/g, " ").trim();
+
+  if (clean.length > 155) {
+    return clean.slice(0, 152) + "...";
+  }
+
+  return clean || "A new story from The Ice Breaker newsroom.";
+}
+
+function getImage(article) {
+  return article.cover_image_url || fallbackImage;
+}
+
+function normalCategory(category) {
+  return String(category || "Discoveries").trim().toLowerCase();
+}
+
+function matchesCategory(article, words) {
+  const category = normalCategory(article.category);
+  return words.some(word => category.includes(word));
+}
+
+function openArticle(articleId) {
+  const article = allArticles.find(item => item.id === articleId);
+
+  if (!article) return;
+
+  document.getElementById("readerCategory").textContent =
+    article.category || "THE ICE BREAKER";
+
+  document.getElementById("readerTitle").textContent =
+    article.title || "Untitled story";
+
+  document.getElementById("readerSubtitle").textContent =
+    article.subtitle || "";
+
+  const image = document.getElementById("readerImage");
+
+  if (article.cover_image_url) {
+    image.src = article.cover_image_url;
+    image.style.display = "block";
+  } else {
+    image.removeAttribute("src");
+    image.style.display = "none";
+  }
+
+  image.alt = article.title || "Article image";
+
+  document.getElementById("readerByline").textContent =
+    "BY " + (article.author || "THE EDITOR") +
+    " · " + formatDate(article.published_at);
+
+  document.getElementById("readerContent").textContent =
+    article.content || "";
+
+  document.getElementById("articleReader").style.display = "block";
+  document.body.style.overflow = "hidden";
+}
+
+function closeArticle() {
+  document.getElementById("articleReader").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+document.getElementById("readerClose").addEventListener(
+  "click",
+  closeArticle
+);
+
+document.getElementById("articleReader").addEventListener(
+  "click",
+  event => {
+    if (event.target.id === "articleReader") {
+      closeArticle();
+    }
+  }
+);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeArticle();
+});
+
+function articleCard(article) {
+  return `
+    <article class="article-card">
+      <button type="button" data-article-id="${escapeHTML(article.id)}">
+        <img
+          src="${escapeHTML(getImage(article))}"
+          alt="${escapeHTML(article.title)}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${fallbackImage}'"
+        >
+        <div class="category">${escapeHTML(article.category || "DISCOVERIES")}</div>
+        <h3>${escapeHTML(article.title || "Untitled story")}</h3>
+        <p>${escapeHTML(getExcerpt(article))}</p>
+      </button>
+    </article>
+  `;
+}
+
+function storyListItem(article) {
+  return `
+    <article class="story-list">
+      <div class="category">${escapeHTML(article.category || "DISCOVERIES")}</div>
+      <button type="button" data-article-id="${escapeHTML(article.id)}">
+        <h3>${escapeHTML(article.title || "Untitled story")}</h3>
+      </button>
+      <p>${escapeHTML(getExcerpt(article))}</p>
+    </article>
+  `;
+}
+
+function sideStoryItem(article) {
+  return `
+    <article class="side-story">
+      <div class="category">${escapeHTML(article.category || "DISCOVERIES")}</div>
+      <button type="button" data-article-id="${escapeHTML(article.id)}">
+        <h3>${escapeHTML(article.title || "Untitled story")}</h3>
+      </button>
+      <p>${escapeHTML(getExcerpt(article))}</p>
+    </article>
+  `;
+}
+
+function renderFeatured(articles) {
+  const featured =
+    articles.find(article => article.featured) || articles[0];
+
+  if (!featured) {
+    featuredStory.innerHTML = `
+      <img class="lead-image" src="${fallbackImage}" alt="Atmospheric sky">
+      <div class="category">WELCOME · THE ICE BREAKER</div>
+      <h2>A NEW KIND OF NEWSPAPER HAS ARRIVED.</h2>
+      <p>
+        Welcome to The Ice Breaker, an independent corner of the internet
+        dedicated to music, technology, entertainment, discoveries and
+        everything interesting.
+      </p>
+      <div class="byline">THE EDITOR · THE ICE BREAKER</div>
+    `;
+
+    sideStories.innerHTML = `
+      <article class="side-story">
+        <div class="category">THE NEWSROOM</div>
+        <h3>Your next interesting read is on its way.</h3>
+        <p>New stories will appear here as soon as you publish them.</p>
+      </article>
+    `;
+
+    return;
+  }
+
+  featuredStory.innerHTML = `
+    <button type="button" data-article-id="${escapeHTML(featured.id)}">
+      <img class="lead-image"
+        src="${escapeHTML(getImage(featured))}"
+        alt="${escapeHTML(featured.title)}"
+        onerror="this.onerror=null;this.src='${fallbackImage}'">
+
+      <div class="category">
+        ${escapeHTML(featured.category || "FEATURED STORY")} · FEATURED STORY
+      </div>
+
+      <h2>${escapeHTML(featured.title || "Untitled story")}</h2>
+
+      <p>${escapeHTML(getExcerpt(featured))}</p>
+    </button>
+
+    <div class="byline">
+      BY ${escapeHTML(featured.author || "THE EDITOR")}
+      · ${formatDate(featured.published_at)}
+    </div>
+  `;
+
+  const others = articles
+    .filter(article => article.id !== featured.id)
+    .slice(0, 3);
+
+  sideStories.innerHTML = others.length
+    ? others.map(sideStoryItem).join("")
+    : `
+      <article class="side-story">
+        <div class="category">THE NEWSROOM</div>
+        <h3>More stories are coming soon.</h3>
+        <p>Keep an eye on this space for the next edition.</p>
+      </article>
+    `;
+}
+
+function renderSections(articles) {
+  const technology = articles.filter(article =>
+    matchesCategory(article, ["technology", "tech"])
+  );
+
+  const music = articles.filter(article =>
+    matchesCategory(article, ["music"])
+  );
+
+  const culture = articles.filter(article =>
+    matchesCategory(article, [
+      "entertainment", "culture", "gaming", "film", "movie", "television"
+    ])
+  );
+
+  const trends = articles.filter(article =>
+    matchesCategory(article, ["trend", "internet", "fashion", "aesthetic"])
+  );
+
+  const discoveries = articles.filter(article =>
+    matchesCategory(article, ["discovery", "science", "space", "personal", "column"])
+  );
+
+  categorySections.technology.innerHTML = technology.length
+    ? technology.map(storyListItem).join("")
+    : '<p class="empty-message">No technology stories published yet.</p>';
+
+  categorySections.music.innerHTML = music.length
+    ? music.map(articleCard).join("")
+    : '<p class="empty-message">No music stories published yet.</p>';
+
+  categorySections.culture.innerHTML = culture.length
+    ? culture.map(articleCard).join("")
+    : '<p class="empty-message">No entertainment stories published yet.</p>';
+
+  categorySections.trends.innerHTML = trends.length
+    ? trends.map(storyListItem).join("")
+    : '<p class="empty-message">No trend stories published yet.</p>';
+
+  categorySections.discoveries.innerHTML = discoveries.length
+    ? discoveries.map(articleCard).join("")
+    : '<p class="empty-message">No discovery stories published yet.</p>';
+}
+
+function renderLatest(articles) {
+  articleGrid.innerHTML = articles.length
+    ? articles.slice(0, 30).map(articleCard).join("")
+    : '<p class="empty-message">Your first published story will appear here!</p>';
+}
+
+function renderAll(articles) {
+  allArticles = articles;
+
+  renderFeatured(articles);
+  renderLatest(articles);
+  renderSections(articles);
+
+  applySearch();
+}
+
+function applySearch() {
+  const query = searchInput.value.toLowerCase().trim();
+
+  if (!query) {
+    visibleArticles = allArticles;
+  } else {
+    visibleArticles = allArticles.filter(article => {
+      const searchable = [
+        article.title,
+        article.subtitle,
+        article.content,
+        article.category,
+        article.author
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(query);
+    });
+  }
+
+  renderLatest(visibleArticles);
 
   noResults.style.display =
-    query && visible === 0 ? "block" : "none";
+    query && visibleArticles.length === 0 ? "block" : "none";
+
+  /*
+    When searching, show the matching stories in the latest section.
+    The category sections and front page remain available below.
+  */
+}
+
+searchInput.addEventListener("input", applySearch);
+
+/*
+  Event delegation lets every dynamically-created article
+  open in the same article reader.
+*/
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-article-id]");
+
+  if (!button) return;
+
+  openArticle(button.dataset.articleId);
 });
+
+async function loadArticles() {
+  if (
+    SUPABASE_URL.includes("PASTE_YOUR") ||
+    SUPABASE_KEY.includes("PASTE_YOUR")
+  ) {
+    const message = `
+      <div class="error-message">
+        The Supabase connection details have not been added yet.
+        Open the JavaScript near the bottom of index.html and
+        replace the two placeholder values with your Project URL
+        and publishable key from your admin dashboard setup.
+      </div>
+    `;
+
+    featuredStory.innerHTML = message;
+    articleGrid.innerHTML = message;
+    sideStories.innerHTML = "";
+    return;
+  }
+
+  try {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const { data, error } = await supabase
+      .from("articles")
+      .select(
+        "id, title, subtitle, content, category, author, cover_image_url, status, featured, published_at, created_at"
+      )
+      .eq("status", "published")
+      .order("published_at", { ascending: false });
+
+    if (error) throw error;
+
+    renderAll(data || []);
+
+  } catch (error) {
+    console.error("The Ice Breaker could not load articles:", error);
+
+    const message = `
+      <div class="error-message">
+        We couldn't load the newspaper stories right now.
+        Please check the Supabase connection and article permissions,
+        then refresh the page.
+      </div>
+    `;
+
+    featuredStory.innerHTML = message;
+    articleGrid.innerHTML = message;
+    sideStories.innerHTML = "";
+  }
+}
+
+loadArticles();
 </script>
 
 </body>
